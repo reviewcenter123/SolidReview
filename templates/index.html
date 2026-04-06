@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Reviews — Netrokona University</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f6f1;
+        }
+
+        .navbar {
+            background: #fff;
+            border-bottom: 3px solid #7a1022;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            text-decoration: none;
+        }
+
+        .hero {
+            background: #7a1022;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .hero-text h1 {
+            font-size: 24px;
+            color: #fff;
+            font-family: Georgia, serif;
+            margin-bottom: 6px;
+        }
+
+        .hero-text p {
+            font-size: 13px;
+            color: #f5c9c9;
+        }
+
+        .hero-btn button {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            background: #166534;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .hero-btn button:hover {
+            background: #1e7d36;
+        }
+
+        @media (max-width: 600px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-btn button {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+
+        .brand img {
+            height: 44px;
+            width: auto;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #7a1022;
+            font-family: Georgia, serif;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: #555;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: #444;
+            text-decoration: none;
+            padding: 18px 14px;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #7a1022;
+            border-bottom-color: #7a1022;
+        }
+
+        .hero {
+            background: #7a1022;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            color: #fff;
+            font-family: Georgia, serif;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #f5c9c9;
+        }
+
+        .page {
+            padding: 1.5rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: #d4a0a8;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #7a1022;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: #fff;
+            border: 0.5px solid #e0cfd2;
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 3px solid #7a1022;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .card:hover {
+            box-shadow: 0 2px 8px rgba(122, 16, 34, 0.1);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px solid #d4a0a8;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .teacher-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .teacher-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #7a1022;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: Georgia, serif;
+        }
+
+        .teacher-meta {
+            font-size: 11px;
+            color: #888;
+            margin-top: 1px;
+        }
+
+        .chair-badge {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+            border: 0.5px solid #86efac;
+            white-space: nowrap;
+        }
+
+        .divider {
+            height: 0.5px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 4px 0;
+        }
+
+        .review-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.65;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .see-more {
+            font-size: 12px;
+            color: #7a1022;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .see-more:hover {
+            text-decoration: underline;
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .reviewer {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .reviewer span {
+            font-weight: 700;
+            color: #444;
+        }
+
+        .tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 10px;
+            background: #f5e6e8;
+            color: #7a1022;
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-weight: 700;
+        }
+
+        .tag.time {
+            background: #f1efe8;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .footer {
+            background: #7a1022;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            color: #f5c9c9;
+            font-size: 12px;
+        }
+
+        #review-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        #review-modal .modal-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        #review-modal .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            color: #7a1022;
+        }
+
+        #review-modal h2 {
+            margin-bottom: 1rem;
+            font-family: Georgia, serif;
+            color: #7a1022;
+        }
+
+        .filters {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filters select,
+        .filters button {
+            padding: 4px 8px;
+            font-size: 13px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .filters button {
+            background: #7a1022;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <a class="brand" href="/"><img src="/static/logo.jpg" alt="NU Logo">
+            <div>
+                <div class="brand-title">Netrokona University</div>
+                <div class="brand-sub">নেত্রকোনা বিশ্ববিদ্যালয়</div>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="https://neu.ac.bd/">University Website</a>
+            <a href="/about">About</a>
+        </nav>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Teacher Review Portal</h1>
+                <p>Speak the unspoken without the fear of losing marks.</p>
+            </div>
+            <div class="hero-btn">
+                <button onclick="window.location='/post'">Write a Review</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="section-head">
+            <div class="section-line"></div>
+            <div class="section-title">Recent Reviews</div>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <select id="filter-department">
+                <option value="">All Departments</option>
+            </select>
+            <select id="filter-teacher">
+                <option value="">All Teachers</option>
+            </select>
+            <select id="filter-time">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+            </select>
+            <button onclick="applyFilters()">Apply</button>
+        </div>
+
+        <div class="grid" id="review-grid">
+            {{range .}}
+            <div class="card" data-department="{{.Department_name}}" data-teacher="{{.Teacher_name}}"
+                data-time="{{.Time}}">
+                <div class="card-top">
+                    <div class="avatar"><img src="profiles/{{.Teacher_id}}.jpg" alt="Teacher" /></div>
+                    <div class="teacher-info">
+                        <div class="teacher-name">{{.Teacher_name}}</div>
+                        <div class="teacher-meta">{{.Designation}}</div>
+                    </div>
+                    {{if .Chairman}}<span class="chair-badge">chair</span>{{end}}
+                </div>
+                <div class="divider"></div>
+                <div>
+                    <div class="review-text">{{.Review}}</div>
+                    <button class="see-more" style="display:none;">See more</button>
+                </div>
+                <div class="divider"></div>
+                <div class="card-bottom">
+                    <div class="reviewer">By <span>{{.Name}}</span></div>
+                    <div class="tags">
+                        <span class="tag">{{.Department_name}}</span>
+                        <span class="tag time">{{.Time}}</span>
+                    </div>
+                </div>
+            </div>
+            {{end}}
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>for the students, by the students</p>
+    </div>
+
+    <div id="review-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">✖</span>
+            <h2 id="full-review-teacher"></h2>
+            <p id="full-review-text"></p>
+        </div>
+    </div>
+
+    <script>
+        // Populate department dropdown
+        const cards = Array.from(document.querySelectorAll('.card'));
+        const depSet = new Set(), teacherSet = new Set();
+        cards.forEach(c => { depSet.add(c.dataset.department); teacherSet.add(c.dataset.teacher); });
+        const depSelect = document.getElementById('filter-department');
+        const teacherSelect = document.getElementById('filter-teacher');
+        depSet.forEach(d => { let o = document.createElement('option'); o.value = d; o.textContent = d; depSelect.appendChild(o); });
+        teacherSet.forEach(t => { let o = document.createElement('option'); o.value = t; o.textContent = t; teacherSelect.appendChild(o); });
+
+        // Update teacher dropdown when department changes
+        depSelect.addEventListener('change', () => {
+            const selectedDep = depSelect.value.toLowerCase();
+            const teachersInDep = new Set();
+            cards.forEach(c => {
+                if (selectedDep === "" || c.dataset.department.toLowerCase() === selectedDep)
+                    teachersInDep.add(c.dataset.teacher);
+            });
+            teacherSelect.innerHTML = '<option value="">All Teachers</option>';
+            teachersInDep.forEach(t => {
+                const o = document.createElement('option');
+                o.value = t;
+                o.textContent = t;
+                teacherSelect.appendChild(o);
+            });
+        });
+
+        // Apply filters
+        function applyFilters() {
+            const dep = depSelect.value.toLowerCase();
+            const teacher = teacherSelect.value.toLowerCase();
+            const timeOrder = document.getElementById('filter-time').value;
+            let filtered = cards.filter(c =>
+                (dep === "" || c.dataset.department.toLowerCase() === dep) &&
+                (teacher === "" || c.dataset.teacher.toLowerCase() === teacher)
+            );
+            filtered.sort((a, b) => {
+                const dA = new Date(a.dataset.time), dB = new Date(b.dataset.time);
+                return timeOrder === 'newest' ? dB - dA : dA - dB;
+            });
+            const grid = document.getElementById('review-grid');
+            grid.innerHTML = '';
+            filtered.forEach(c => grid.appendChild(c));
+            setupSeeMore();
+        }
+
+        // See more logic
+        function setupSeeMore() {
+            document.querySelectorAll('.card').forEach(card => {
+                const reviewEl = card.querySelector('.review-text');
+                const fullText = reviewEl.textContent;
+                const btn = card.querySelector('.see-more');
+                if (fullText.length > 100) {
+                    reviewEl.textContent = fullText.slice(0, 100) + '...';
+                    btn.style.display = 'inline';
+                    btn.onclick = () => openFullReview(fullText, card.querySelector('.teacher-name').textContent);
+                } else btn.style.display = 'none';
+            });
+        }
+        setupSeeMore();
+
+        function openFullReview(text, teacher) {
+            document.getElementById('full-review-text').textContent = text;
+            document.getElementById('full-review-teacher').textContent = teacher;
+            document.getElementById('review-modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('review-modal').style.display = 'none'; }
+    </script>
+</body>
+
+</html>

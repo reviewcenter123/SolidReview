@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review — Netrokona University</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f6f1;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: #fff;
+            border-bottom: 3px solid #7a1022;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .navbar .brand img {
+            height: 44px;
+        }
+
+        .navbar .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #7a1022;
+            font-family: Georgia, serif;
+        }
+
+        .navbar .brand-sub {
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            margin-left: auto;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            padding: 18px 14px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #7a1022;
+            border-bottom: 3px solid #7a1022;
+        }
+
+        .page {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .page h1 {
+            text-align: center;
+            font-family: Georgia, serif;
+            color: #7a1022;
+            margin-bottom: 1.5rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 8px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            background: #7a1022;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        button:hover {
+            background: #9b1b3c;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #f5c9c9;
+            background: #7a1022;
+            padding: 1rem;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <a class="brand" href="/"><img src="/static/logo.jpg" alt="NU Logo">
+            <div>
+                <div class="brand-title">Netrokona University</div>
+                <div class="brand-sub">নেত্রকোনা বিশ্ববিদ্যালয়</div>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="https://neu.ac.bd/">University Website</a>
+            <a href="/about">About</a>
+        </nav>
+    </div>
+
+    <div class="page">
+        <h1>Write a Review</h1>
+        <form action="/post" method="POST">
+            <label for="department">Department</label>
+            <select name="department" id="department" required>
+                <option value="">Select Department</option>
+            </select>
+
+            <label for="teacher">Teacher</label>
+            <select name="id" id="teacher" required>
+                <option value="">Select Teacher</option>
+            </select>
+
+            <label for="reviewer">Your Name</label>
+            <input type="text" name="name" id="reviewer" placeholder="use an anonymous name" required>
+
+            <label for="review-text">Review</label>
+            <textarea name="review" id="review-text" placeholder="Write your honest review here..." required></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>for the students, by the students</p>
+    </div>
+
+    <script>
+        const allTeachers = [
+            {{ range .}}
+        {
+            Teacher_id: {{ .TeacherID }},
+            Teacher_name: "{{ .TeacherName }}",
+                Department_name: "{{ .DepartmentName }}"
+        },
+        {{ end }}
+    ];
+
+        const deptSelect = document.getElementById('department');
+        const teacherSelect = document.getElementById('teacher');
+
+        // Populate departments dynamically
+        // We filter out any empty names just in case
+        const departments = [...new Set(allTeachers.map(t => t.Department_name))].filter(d => d);
+
+        departments.forEach(d => {
+            let opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d;
+            deptSelect.appendChild(opt);
+        });
+
+        // Populate teachers based on selected department
+        deptSelect.addEventListener('change', () => {
+            teacherSelect.innerHTML = '<option value="">Select Teacher</option>';
+            const selectedDept = deptSelect.value;
+            allTeachers.filter(t => t.Department_name === selectedDept)
+                .forEach(t => {
+                    let opt = document.createElement('option');
+                    opt.value = t.Teacher_id;
+                    opt.textContent = t.Teacher_name;
+                    teacherSelect.appendChild(opt);
+                });
+        });
+    </script>
+</body>
+
+</html>
